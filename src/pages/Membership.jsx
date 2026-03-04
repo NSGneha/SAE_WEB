@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 
 const PricingCard = ({ title, price, features, isPopular, formula, formUrl }) => {
     return (
-        <div className={`relative p-8 rounded-2xl border transition-all duration-300 flex flex-col ${
+        <div className={`relative p-5 sm:p-8 rounded-xl sm:rounded-2xl border transition-all duration-300 flex flex-col ${
             isPopular 
                 ? 'bg-sae-red/10 border-sae-red shadow-[0_0_30px_rgba(217,4,41,0.2)] hover:shadow-[0_0_50px_rgba(217,4,41,0.5)] hover:border-sae-red/80' 
                 : 'bg-white/5 border-white/10 hover:border-sae-red hover:shadow-[0_0_40px_rgba(217,4,41,0.3)] hover:bg-sae-red/5'
@@ -93,14 +93,14 @@ const Membership = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-sae-dark pt-24 pb-20 px-6">
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16">
-                    <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-4">MEMBERSHIP</h1>
-                    <p className="text-gray-400">Join the elite community of automotive engineers.</p>
+        <div className="min-h-screen bg-sae-dark pt-20 sm:pt-24 pb-12 sm:pb-20 px-4 sm:px-6">
+            <div className="max-w-7xl mx-auto min-w-0">
+                <div className="text-center mb-10 sm:mb-16">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-3 sm:mb-4">MEMBERSHIP</h1>
+                    <p className="text-gray-400 text-sm sm:text-base">Join the elite community of automotive engineers.</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6">
                     {tiers.map((tier, i) => (
                         <PricingCard key={i} {...tier} />
                     ))}

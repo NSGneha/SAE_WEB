@@ -3,9 +3,20 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronRight } from 'lucide-react';
 
+const SCROLL_THRESHOLD = 24;
+
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
+
+    // Add background when scrolled so content doesn't show through
+    React.useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+        onScroll(); // run once in case page loads scrolled
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     const links = [
         { name: 'HOME', path: '/' },
@@ -32,10 +43,10 @@ const Navbar = () => {
     const isActive = (path) => location.pathname === path;
 
     return (
-        <nav className="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
-            <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <nav className={`fixed top-0 left-0 w-full z-50 border-b border-white/10 transition-colors duration-300 ${scrolled ? 'bg-black/85 backdrop-blur-md' : 'bg-transparent'}`}>
+            <div className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center max-w-full">
                 {/* Logo */}
-                <Link to="/" className="text-2xl font-display font-bold text-white tracking-wider flex items-center gap-2">
+                <Link to="/" className="text-xl sm:text-2xl font-display font-bold text-white tracking-wider flex items-center gap-2 shrink-0 min-w-0">
                     <span className="text-sae-red">SAE</span> MITS
                 </Link>
 
@@ -69,9 +80,9 @@ const Navbar = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-black border-b border-white/10 overflow-hidden"
+                        className="md:hidden bg-black/90 backdrop-blur-sm border-b border-white/10 overflow-hidden"
                     >
-                        <div className="flex flex-col p-6 gap-4">
+                        <div className="flex flex-col p-4 sm:p-6 gap-3 sm:gap-4">
                             {links.map((link) => (
                                 <Link
                                     key={link.name}

@@ -8,9 +8,9 @@ const AwardItem = ({ title, year, description, image, align = 'left' }) => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`flex flex-col ${align === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 md:gap-16 items-center mb-20`}
+            className={`flex flex-col ${align === 'right' ? 'md:flex-row-reverse' : 'md:flex-row'} gap-6 sm:gap-8 md:gap-16 items-center mb-12 sm:mb-20`}
         >
-            <div className="w-full md:w-1/2 aspect-video bg-white/5 rounded-xl overflow-hidden border border-white/10 relative group">
+            <div className="w-full md:w-1/2 aspect-video bg-white/5 rounded-lg sm:rounded-xl overflow-hidden border border-white/10 relative group min-w-0">
                 {image ? (
                     <img src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
@@ -20,10 +20,10 @@ const AwardItem = ({ title, year, description, image, align = 'left' }) => {
                 )}
             </div>
 
-            <div className="w-full md:w-1/2">
-                <span className="text-sae-red font-mono text-xl mb-2 block">{year}</span>
-                <h3 className="text-4xl font-display font-bold text-white mb-4">{title}</h3>
-                <p className="text-gray-400 leading-relaxed text-lg">{description}</p>
+            <div className="w-full md:w-1/2 min-w-0">
+                <span className="text-sae-red font-mono text-base sm:text-xl mb-2 block">{year}</span>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white mb-3 sm:mb-4">{title}</h3>
+                <p className="text-gray-400 leading-relaxed text-sm sm:text-lg">{description}</p>
             </div>
         </motion.div>
     );
@@ -31,14 +31,14 @@ const AwardItem = ({ title, year, description, image, align = 'left' }) => {
 
 const Awards = () => {
     return (
-        <div className="min-h-screen bg-sae-dark pt-24 pb-20 px-6">
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-24">
-                    <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-4">HALL OF <span className="text-sae-red">FAME</span></h1>
-                    <p className="text-gray-400">Celebrating our achievements on the track.</p>
+        <div className="min-h-screen bg-sae-dark pt-20 sm:pt-24 pb-12 sm:pb-20 px-4 sm:px-6">
+            <div className="max-w-7xl mx-auto min-w-0">
+                <div className="text-center mb-12 sm:mb-24">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-display font-bold text-white mb-3 sm:mb-4">HALL OF <span className="text-sae-red">FAME</span></h1>
+                    <p className="text-gray-400 text-sm sm:text-base">Celebrating our achievements on the track.</p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-8 sm:space-y-4">
                     <AwardItem
                         year="2025"
                         title="Best Innovation Award"
