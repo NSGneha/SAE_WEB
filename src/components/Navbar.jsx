@@ -18,6 +18,16 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    // Lock body scroll when mobile menu is open
+    React.useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        return () => { document.body.style.overflow = ''; };
+    }, [isOpen]);
+
     const links = [
         { name: 'HOME', path: '/' },
         { name: 'ANNOUNCEMENTS', path: '/#announcements' },
@@ -73,27 +83,47 @@ const Navbar = () => {
                 </button>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu - Full screen overlay */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-black/90 backdrop-blur-sm border-b border-white/10 overflow-hidden"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="md:hidden fixed inset-0 z-40 bg-black/95 backdrop-blur-md"
+                        onClick={() => setIsOpen(false)}
                     >
-                        <div className="flex flex-col p-4 sm:p-6 gap-3 sm:gap-4">
-                            {links.map((link) => (
-                                <Link
-                                    key={link.name}
-                                    to={link.path}
-                                    onClick={() => setIsOpen(false)}
-                                    className="flex justify-between items-center text-lg font-medium text-gray-300 hover:text-sae-red"
-                                >
-                                    {link.name}
-                                    <ChevronRight size={16} />
-                                </Link>
-                            ))}
+                        {/* Spacer to account for fixed nav bar */}
+                        <div className="h-14 sm:h-16 shrink-0" />
+                        {/* Full-height menu content */}
+                        <div className="flex flex-col min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] px-6 py-8">
+                            <div className="flex-1 flex flex-col justify-center gap-1">
+                                {links.map((link, index) => (
+                                    <motion.div
+                                        key={link.name}
+                                        initial={{ opacity: 0, x: -20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{ delay: index * 0.05, duration: 0.3 }}
+                                    >
+                                        <Link
+                                            to={link.path}
+                                            onClick={() => setIsOpen(false)}
+                                            className={`flex justify-between items-center py-4 px-4 rounded-xl text-lg sm:text-xl font-semibold transition-all duration-200 active:scale-[0.98] ${
+                                                isActive(link.path)
+                                                    ? 'text-sae-red bg-white/10'
+                                                    : 'text-gray-200 hover:text-white hover:bg-white/5'
+                                            }`}
+                                        >
+                                            <span className="tracking-wider">{link.name}</span>
+                                            <ChevronRight size={22} className="text-sae-red/80 shrink-0" />
+                                        </Link>
+                                    </motion.div>
+                                ))}
+                            </div>
+                            <p className="text-center text-gray-500 text-sm mt-8 pt-6 border-t border-white/10">
+                                SAE MITS • Engineering Excellence
+                            </p>
                         </div>
                     </motion.div>
                 )}
