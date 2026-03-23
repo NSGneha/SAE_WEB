@@ -10,11 +10,6 @@ const PricingCard = ({ title, price, features, isPopular, formula, formUrl }) =>
                 ? 'bg-sae-red/10 border-sae-red shadow-[0_0_30px_rgba(217,4,41,0.2)] hover:shadow-[0_0_50px_rgba(217,4,41,0.5)] hover:border-sae-red/80' 
                 : 'bg-white/5 border-white/10 hover:border-sae-red hover:shadow-[0_0_40px_rgba(217,4,41,0.3)] hover:bg-sae-red/5'
         } backdrop-blur-md group`}>
-            {isPopular && (
-                <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-sae-red text-white text-xs font-bold px-3 py-1 rounded-full tracking-widest uppercase">
-                    Most Popular
-                </span>
-            )}
 
             <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
             <div className="flex items-baseline gap-1 mb-1">

@@ -15,7 +15,7 @@ const AnnouncementDetail = ({ announcement, onClose }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                className="fixed inset-0 z-[140] flex items-start justify-center overflow-y-auto px-3 pt-14 pb-6 sm:px-4 sm:pt-16 sm:pb-8 bg-black/80 backdrop-blur-sm"
                 onClick={onClose}
             >
                 <motion.div
@@ -23,7 +23,7 @@ const AnnouncementDetail = ({ announcement, onClose }) => {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: 20 }}
                     transition={{ type: 'tween', duration: 0.2 }}
-                    className="relative w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-2xl border border-white/10 bg-sae-dark shadow-2xl flex flex-col"
+                    className="relative w-full max-w-2xl max-h-[calc(100vh-5rem)] sm:max-h-[calc(100vh-6rem)] overflow-hidden rounded-2xl border border-white/10 bg-sae-dark shadow-2xl flex flex-col"
                     onClick={(e) => e.stopPropagation()}
                 >
                     {/* Image */}
