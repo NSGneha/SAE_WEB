@@ -2,16 +2,31 @@ import React, { useState, useEffect } from 'react';
 import Hero from '../components/Hero';
 import TeamCard from '../components/TeamCard';
 import AnnouncementDetail from '../components/AnnouncementDetail';
-import aboutImage from '../assets/about-team.png';
+import aboutImage from '../assets/about2.png';
+import about3 from '../assets/IMG_5249.jpg'
+import about4 from '../assets/PHOTO-2025-03-31-14-54-29.jpg'
+import about5 from '../assets/IMG_9334.jpg'
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, ChevronRight, ChevronLeft } from 'lucide-react';
+
+import alenimg from '../assets/execom2025/Alen Varghese Shibu-20260519T163211Z-3-001/Alen Varghese Shibu/shibu.jpg'
+import boyalimg from '../assets/execom2025/Boyal Gijo-20260519T163222Z-3-001/Boyal Gijo/SRN01764.JPG'
+import alanbimg from '../assets/execom2025/Alen Varghese Shibu-20260519T163211Z-3-001/Alen Varghese Shibu/shibu.jpg'
+import alinimg from '../assets/execom2025/Alin Cheriyan-20260519T163211Z-3-001/Alin Cheriyan/IMG_6694.JPG'
+import saurabhimg from '../assets/execom2025/Saurabh-20260519T163242Z-3-001/Saurabh/IMG_20250205_232654_394.webp'
+import ramsalimg from '../assets/execom2025/MUHAMMED RAMSAL RS-20260519T163232Z-3-001/MUHAMMED RAMSAL RS/IMG-20250916-WA0011.jpg'
+import pranavimg from '../assets/execom2025/Pranav Preej-20260519T163235Z-3-001/Pranav Preej/Scanned_20250927-2205_page-0001.jpg'
+import kailasimg from '../assets/execom2025/Kailas Thilak A-20260519T163227Z-3-001/Kailas Thilak A/IMG-20250917-WA0067.jpg'
+import jacobimg from '../assets/execom2025/Jacob neju-20260519T163225Z-3-001/Jacob neju/634ebfad-dc6c-4d23-bf3d-0a07d854bef3.jpg'
+import krishnanimg from '../assets/execom2025/Krishnan P R-20260519T163229Z-3-001/Krishnan P R/IMG_2069_jpg.jpg'
+//import kailasimg from '../assets/execom2025/Kailas Thilak A-20260519T163227Z-3-001/Kailas Thilak A/IMG-20250917-WA0067.jpg'
 
 // About section carousel images (existing + dummy placeholders)
 const ABOUT_IMAGES = [
     { src: aboutImage, alt: 'SAE Team Workshop' },
-    { src: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&h=600&fit=crop', alt: 'Engineering workshop' },
-    { src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop', alt: 'Team collaboration' },
-    { src: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=600&fit=crop', alt: 'Automotive design' },
+    { src: about3, alt: 'Engineering workshop' },
+    { src: about4, alt: 'Team collaboration' },
+    { src: about5, alt: 'Automotive design' },
 ];
 
 const CAROUSEL_INTERVAL_MS = 4500;
@@ -29,16 +44,16 @@ const Home = () => {
     }, []);
     // SAE MITS Office Bearers 2025-26
     const coreTeam = [
-        { id: 1, name: "Alen Varghese Shibu", role: "Chairperson", image: null },
-        { id: 2, name: "Boyal Gijo", role: "Vice Chairperson", image: null },
-        { id: 3, name: "Alan Biju", role: "Secretary", image: null },
-        { id: 4, name: "Alin Cheriyan", role: "Treasurer", image: null },
-        { id: 5, name: "Saurabh S", role: "Program Chair", image: null },
-        { id: 6, name: "Muhammed Ramsal RS", role: "Reception Chair", image: null },
-        { id: 7, name: "Pranav Preej", role: "Publicity Chair", image: null },
-        { id: 8, name: "Kailas Thilak A", role: "Membership Chair", image: null },
-        { id: 9, name: "Jacob neju", role: "Social Media Manager", image: null },
-        { id: 10, name: "Krishnan P R", role: "Student Executive Council Member", image: null },
+        { id: 1, name: "Alen Varghese Shibu", role: "Chairperson", image: alenimg },
+        { id: 2, name: "Boyal Gijo", role: "Vice Chairperson", image: boyalimg },
+        { id: 3, name: "Alan Biju", role: "Secretary", image: alanbimg },
+        { id: 4, name: "Alin Cheriyan", role: "Treasurer", image: alinimg },
+        { id: 5, name: "Saurabh S", role: "Program Chair", image: saurabhimg},
+        { id: 6, name: "Muhammed Ramsal RS", role: "Reception Chair", image: ramsalimg },
+        { id: 7, name: "Pranav Preej", role: "Publicity Chair", image: pranavimg },
+        { id: 8, name: "Kailas Thilak A", role: "Membership Chair", image: kailasimg },
+        { id: 9, name: "Jacob neju", role: "Social Media Manager", image: jacobimg },
+        { id: 10, name: "Krishnan P R", role: "Student Executive Council Member", image: krishnanimg },
     ];
 
     const announcements = [
